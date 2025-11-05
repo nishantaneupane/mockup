@@ -1,22 +1,50 @@
 # Cushion Mockup Generator
 
-A modern Next.js application that allows users to upload their designs and generate beautiful cushion mockups that can be downloaded for use in portfolios, presentations, or marketing materials.
+A professional Next.js application that transforms your designs into realistic cushion mockups with advanced editing capabilities. Perfect for designers, artists, and businesses looking to showcase their products professionally.
 
-## Features
+## 🌟 Features
 
-- 🖼️ **Image Upload**: Drag and drop or click to upload design images (PNG, JPG, GIF)
-- 🎨 **Mockup Generation**: Automatically applies your design to a realistic cushion mockup
-- 📱 **Responsive Design**: Works seamlessly on desktop and mobile devices
-- ⬇️ **Download**: Save generated mockups as high-quality PNG images
-- ⚡ **Fast**: Built with Next.js 15 for optimal performance
-- 🎯 **Modern UI**: Clean, intuitive interface built with Tailwind CSS
+### Core Functionality
+- 🖼️ **Smart Upload**: Click-to-upload with automatic mockup generation
+- 🎨 **Realistic Rendering**: Canvas-based mockup generation with fabric integration
+- 📱 **Responsive Design**: Works seamlessly across all devices
+- ⬇️ **High-Quality Export**: Download mockups as PNG images
 
-## Tech Stack
+### Advanced Controls
+- 🔄 **Visual Resize Mode**: Drag corner handles to resize your design interactively
+- 🖱️ **Drag & Position**: Click and drag to reposition your design on the cushion
+- 📏 **Precision Controls**: Fine-tune with sliders for scale, position, and effects
+- 🎭 **Blend Modes**: Multiple blend modes (Multiply default for realistic fabric look)
+- 💡 **Brightness/Contrast**: Adjust lighting to match the cushion perfectly
+- 👁️ **Opacity Control**: Make designs semi-transparent for subtle effects
+
+### User Experience
+- ⚡ **Auto-Generation**: Mockups generate instantly upon image upload
+- 🎯 **Intuitive Interface**: Toggle between drag-to-move and resize modes
+- 💡 **Smart Defaults**: Multiply blend mode for professional-looking results
+- 🖼️ **Base Preview**: See the cushion base before uploading your design
+
+## 🚀 Live Demo
+
+Visit the live application: [Cushion Mockup Generator](https://your-deployed-url.vercel.app)
+
+## 📖 How to Use
+
+1. **Upload Your Design**: Click on the cushion or "Choose Image" button to upload your design
+2. **Auto-Generation**: Watch as your design is automatically placed on the cushion
+3. **Customize**: Use the control panel to adjust your design:
+   - Toggle **Visual Resize Mode** to drag corner handles
+   - **Drag** the canvas to reposition your design
+   - Adjust **scale, blend mode, opacity, brightness, and contrast**
+4. **Download**: Click "Download Mockup" to save your creation
+
+## 🛠️ Tech Stack
 
 - **Framework**: Next.js 15 with App Router
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Canvas Manipulation**: HTML5 Canvas API
+- **Language**: TypeScript for type safety
+- **Styling**: Tailwind CSS for responsive design
+- **Canvas**: HTML5 Canvas API for image manipulation
+- **State Management**: React Hooks (useState, useCallback, useEffect)
 - **Package Manager**: npm
 
 ## Getting Started
