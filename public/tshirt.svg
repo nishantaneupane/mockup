@@ -1,0 +1,22 @@
+<svg width="600" height="600" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- T-shirt base -->
+  <defs>
+    <linearGradient id="tshirtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8fafc;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#e2e8f0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#cbd5e1;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="600" height="600" fill="#f1f5f9"/>
+  
+  <!-- T-shirt shape -->
+  <path d="M 150 120 L 150 100 C 150 80 170 60 190 60 L 200 60 C 220 40 250 30 300 30 C 350 30 380 40 400 60 L 410 60 C 430 60 450 80 450 100 L 450 120 L 480 140 L 480 180 L 450 200 L 450 520 C 450 540 430 560 410 560 L 190 560 C 170 560 150 540 150 520 L 150 200 L 120 180 L 120 140 Z" fill="url(#tshirtGrad)" stroke="#94a3b8" stroke-width="3"/>
+  
+  <!-- Mockup area indicator (dashed rectangle) -->
+  <rect x="210" y="150" width="180" height="240" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="8,4" opacity="0.7"/>
+  
+  <!-- Label -->
+  <text x="300" y="450" text-anchor="middle" fill="#64748b" font-family="Arial, sans-serif" font-size="16">T-Shirt Mockup Area</text>
+</svg>

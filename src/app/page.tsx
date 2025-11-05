@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback, useEffect } from "react";
+import { mockupProducts, getProductById, type MockupProduct } from "../config/products";
 
 export default function Home() {
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
@@ -22,6 +23,7 @@ export default function Home() {
   const [resizeHandle, setResizeHandle] = useState<string | null>(null);
   const [lastMousePos, setLastMousePos] = useState({ x: 0, y: 0 });
   const [showResizeHandles, setShowResizeHandles] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<MockupProduct>(mockupProducts[0]);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -160,7 +162,7 @@ export default function Home() {
         setTimeout(() => reject(new Error("Generation timeout")), 10000);
       });
 
-      cushionBase.src = "/cushion.png";
+      cushionBase.src = selectedProduct.image;
       userImage.src = uploadedImage;
 
       await Promise.race([imageLoadPromise, timeoutPromise]);
@@ -222,21 +224,30 @@ export default function Home() {
       ctx.globalCompositeOperation = blendMode;
       ctx.globalAlpha = opacity;
 
-      // Calculate and draw user image
+      // Calculate and draw user image using product boundaries
+      const bounds = selectedProduct.boundaries;
+      const boundaryX = canvas.width * bounds.x;
+      const boundaryY = canvas.height * bounds.y;
+      const boundaryWidth = canvas.width * bounds.width;
+      const boundaryHeight = canvas.height * bounds.height;
+
       const userAspect = userImage.naturalWidth / userImage.naturalHeight;
-      const maxSize = Math.min(canvas.width, canvas.height) * 0.6;
+      const maxSize = Math.min(boundaryWidth, boundaryHeight);
       let userWidth, userHeight;
 
       if (userAspect > 1) {
-        userWidth = maxSize * imageScale;
+        userWidth = maxSize * imageScale * selectedProduct.defaultScale;
         userHeight = userWidth / userAspect;
       } else {
-        userHeight = maxSize * imageScale;
+        userHeight = maxSize * imageScale * selectedProduct.defaultScale;
         userWidth = userHeight * userAspect;
       }
 
-      const userX = canvas.width / 2 - userWidth / 2 + imageX + canvasX;
-      const userY = canvas.height / 2 - userHeight / 2 + imageY + canvasY;
+      // Position within the boundary area
+      const centerBoundaryX = boundaryX + boundaryWidth / 2;
+      const centerBoundaryY = boundaryY + boundaryHeight / 2;
+      const userX = centerBoundaryX - userWidth / 2 + imageX + canvasX;
+      const userY = centerBoundaryY - userHeight / 2 + imageY + canvasY;
 
       ctx.drawImage(userImage, userX, userY, userWidth, userHeight);
 
@@ -269,6 +280,9 @@ export default function Home() {
     contrast,
     canvasX,
     canvasY,
+    selectedProduct,
+    showResizeHandles,
+    drawResizeHandles,
   ]);
 
   // Load and display base cushion image
@@ -282,14 +296,14 @@ export default function Home() {
     canvas.width = 600;
     canvas.height = 600;
 
-    const cushionBase = new window.Image();
-    cushionBase.crossOrigin = "anonymous";
+    const productBase = new window.Image();
+    productBase.crossOrigin = "anonymous";
 
-    cushionBase.onload = () => {
+    productBase.onload = () => {
       ctx.fillStyle = "#f8fafc";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      const imgAspect = cushionBase.naturalWidth / cushionBase.naturalHeight;
+      const imgAspect = productBase.naturalWidth / productBase.naturalHeight;
       let drawWidth, drawHeight, drawX, drawY;
 
       if (imgAspect > 1) {
@@ -304,7 +318,7 @@ export default function Home() {
         drawY = (canvas.height - drawHeight) / 2;
       }
 
-      ctx.drawImage(cushionBase, drawX, drawY, drawWidth, drawHeight);
+      ctx.drawImage(productBase, drawX, drawY, drawWidth, drawHeight);
 
       // Add upload overlay
       ctx.fillStyle = "rgba(0, 0, 0, 0.5)";
@@ -321,13 +335,13 @@ export default function Home() {
 
       ctx.font = "16px Inter, Arial, sans-serif";
       ctx.fillText(
-        "Your image will be placed on this cushion",
+        `Your image will be placed on this ${selectedProduct.name.toLowerCase()}`,
         canvas.width / 2,
         canvas.height / 2 + 20
       );
     };
 
-    cushionBase.onerror = () => {
+    productBase.onerror = () => {
       // Fallback design
       ctx.fillStyle = "#f8fafc";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -380,8 +394,8 @@ export default function Home() {
       ctx.shadowBlur = 0;
     };
 
-    cushionBase.src = "/cushion.png";
-  }, []);
+    productBase.src = selectedProduct.image;
+  }, [selectedProduct]);
 
   // Auto-generate mockup when image is uploaded
   useEffect(() => {
@@ -405,8 +419,8 @@ export default function Home() {
           setUploadedImage(result);
           setMockupReady(false);
           setShowControls(false);
-          // Reset controls
-          setImageScale(1);
+          // Reset controls with selected product defaults
+          setImageScale(selectedProduct.defaultScale);
           setImageX(0);
           setImageY(0);
           setBlendMode("multiply");
@@ -419,7 +433,7 @@ export default function Home() {
         reader.readAsDataURL(file);
       }
     },
-    []
+    [selectedProduct]
   );
 
   const downloadMockup = useCallback(() => {
@@ -427,10 +441,10 @@ export default function Home() {
 
     const canvas = canvasRef.current;
     const link = document.createElement("a");
-    link.download = "cushion-mockup.png";
+    link.download = `${selectedProduct.name.toLowerCase().replace(/\s+/g, '-')}-mockup.png`;
     link.href = canvas.toDataURL();
     link.click();
-  }, [mockupReady]);
+  }, [mockupReady, selectedProduct]);
 
   const handleCanvasClick = useCallback(() => {
     if (!uploadedImage) {
@@ -603,11 +617,48 @@ export default function Home() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
-            Cushion Mockup Generator
+            Professional Mockup Generator
           </h1>
           <p className="text-xl text-gray-600">
-            Upload your design and create a professional cushion mockup
+            Upload your design and create professional mockups for various products
           </p>
+        </div>
+
+        {/* Product Selector */}
+        <div className="bg-white rounded-lg shadow-lg p-6 mb-8">
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">
+            Choose Your Product
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            {mockupProducts.map((product) => (
+              <button
+                key={product.id}
+                onClick={() => {
+                  setSelectedProduct(product);
+                  setImageScale(product.defaultScale);
+                  // Reset position when changing products
+                  setImageX(0);
+                  setImageY(0);
+                  setCanvasX(0);
+                  setCanvasY(0);
+                }}
+                className={`p-4 rounded-lg border-2 transition-all text-center ${
+                  selectedProduct.id === product.id
+                    ? "border-blue-500 bg-blue-50 text-blue-700"
+                    : "border-gray-200 hover:border-gray-300 text-gray-700"
+                }`}
+              >
+                <div className="text-2xl mb-2">
+                  {product.category === 'pillow' && '🛏️'}
+                  {product.category === 'tshirt' && '👕'}
+                  {product.category === 'mug' && '☕'}
+                  {product.category === 'poster' && '🖼️'}
+                  {product.category === 'bag' && '👜'}
+                </div>
+                <div className="text-sm font-medium">{product.name}</div>
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="bg-white rounded-lg shadow-lg p-8">

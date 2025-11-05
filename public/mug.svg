@@ -1,0 +1,31 @@
+<svg width="600" height="600" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Coffee mug -->
+  <defs>
+    <linearGradient id="mugGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#f1f5f9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e2e8f0;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="handleGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#f8fafc;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#cbd5e1;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="600" height="600" fill="#f8fafc"/>
+  
+  <!-- Mug body -->
+  <ellipse cx="300" cy="500" rx="140" ry="20" fill="#94a3b8" opacity="0.3"/>
+  <rect x="180" y="200" width="240" height="280" rx="20" ry="20" fill="url(#mugGrad)" stroke="#94a3b8" stroke-width="3"/>
+  
+  <!-- Mug handle -->
+  <path d="M 420 280 Q 480 280 480 340 Q 480 400 420 400" fill="none" stroke="#94a3b8" stroke-width="20" stroke-linecap="round"/>
+  <path d="M 420 290 Q 470 290 470 340 Q 470 390 420 390" fill="none" stroke="url(#handleGrad)" stroke-width="12" stroke-linecap="round"/>
+  
+  <!-- Mockup area -->
+  <rect x="150" y="180" width="300" height="240" rx="15" ry="15" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="8,4" opacity="0.7"/>
+  
+  <!-- Label -->
+  <text x="300" y="550" text-anchor="middle" fill="#64748b" font-family="Arial, sans-serif" font-size="16">Coffee Mug Mockup</text>
+</svg>
